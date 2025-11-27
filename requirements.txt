@@ -1,0 +1,9 @@
+python-dotenv
+requests
+fastapi
+pydantic
+uvicorn
+ruff
+pytest
+pre-commit
+fastmcp

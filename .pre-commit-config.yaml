@@ -1,0 +1,26 @@
+repos:
+  # 1. Ruff for lint + format
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.6.9  # use latest Ruff release
+    hooks:
+      - id: ruff
+        args: [--fix]  # auto-fix what it can
+      - id: ruff-format  # enforce consistent formatting
+
+  # 2. Syntax errors check (compileall)
+  - repo: local
+    hooks:
+      - id: python-compile
+        name: Check Python syntax errors
+        entry: python -m compileall -q app tests
+        language: system
+        pass_filenames: false
+
+  # 3. Run pytest
+  - repo: local
+    hooks:
+      - id: pytest
+        name: Run pytest
+        entry: pytest --disable-warnings
+        language: system
+        pass_filenames: false
