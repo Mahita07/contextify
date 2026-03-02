@@ -5,7 +5,7 @@ from fastmcp import FastMCP
 
 from app.api import gitlab
 
-server = FastMCP(name="gitlab-mcp", host="localhost", port=8000, stateless_http=True)
+server = FastMCP(name="gitlab-mcp")
 
 
 @server.tool("gitlab://user")
@@ -200,4 +200,4 @@ def get_commit_diff_by_path_and_sha(encoded_path: str, sha: str) -> Dict[str, An
 
 
 if __name__ == "__main__":
-    server.run(transport="http", host="127.0.0.1", port=8000, stateless_http=True)
+    server.run(transport="stdio")

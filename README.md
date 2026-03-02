@@ -32,28 +32,24 @@ Create a [Personal Access Token](https://gitlab.com/-/user_settings/personal_acc
 echo "GITLAB_PRIVATE_TOKEN=glpat-xxxxxxxxxxxxxxxxxxxx" > .env
 ```
 
-### 3. Run the MCP server
+### 3. Add to Claude Code
 
-```bash
-python server.py
-```
-
-The server starts on `http://127.0.0.1:8000`.
-
-## Claude Code Integration
-
-Add this to your Claude Code MCP config (`.claude/settings.json` or similar):
+Add this to your `.claude/settings.json` (project or user-level):
 
 ```json
 {
   "mcpServers": {
     "gitlab-mcp": {
-      "type": "http",
-      "url": "http://127.0.0.1:8000/mcp"
+      "type": "stdio",
+      "command": "python",
+      "args": ["server.py"],
+      "cwd": "/absolute/path/to/contextify"
     }
   }
 }
 ```
+
+Claude Code will automatically start and manage the server process.
 
 ## Project Structure
 
